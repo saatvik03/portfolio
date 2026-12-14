@@ -288,7 +288,9 @@ function renderBlogPosts() {
 
   blogList.innerHTML = '';
 
-  blogPosts.forEach((post, index) => {
+  const orderedPosts = sortBlogPostsNewestFirst(blogPosts);
+
+  orderedPosts.forEach((post, index) => {
     const article = document.createElement('article');
     article.className = 'blog-card';
     if (index === 0) article.classList.add('newest');
@@ -396,6 +398,18 @@ function deleteBlogPost(index) {
   blogPosts.splice(index, 1);
   saveBlogPosts();
   renderBlogPosts();
+}
+
+function sortBlogPostsNewestFirst(posts) {
+  return [...posts].sort((a, b) => {
+    const first = new Date(a.date).getTime();
+    const second = new Date(b.date).getTime();
+
+    if (Number.isNaN(first) && Number.isNaN(second)) return 0;
+    if (Number.isNaN(first)) return 1;
+    if (Number.isNaN(second)) return -1;
+    return second - first;
+  });
 }
 
 blogSecretToggle?.addEventListener('dblclick', toggleBlogEditor);
